@@ -16,7 +16,7 @@ If you use the KPG 193 test system in your work, please cite:
 # KPG 193 — BPESD11 Test Grid Data
 
 ![License: ODbL](https://img.shields.io/badge/License-ODbL_1.0-blue.svg)
-![Version: v2.0](https://img.shields.io/badge/Version-v2.0-green.svg)
+![Version: v2.0.1](https://img.shields.io/badge/Version-v2.0.1-green.svg)
 ![Status: Active](https://img.shields.io/badge/Status-Active-brightgreen.svg)
 
 ![KPG 193 BPESD11 network evolution from 2024 to 2038](kpg193_ver2_0_2024_2038_1s_w1600.gif)
@@ -99,6 +99,9 @@ For the complete GenX example, download `alternative_pathways/` and all annual f
 │   │   └── metadata/
 │   │       ├── bus_metadata/bus_metadata_{year}.csv
 │   │       ├── generator_metadata/generator_metadata_{year}.csv
+│   │       ├── hydropower_metadata/
+│   │       │   ├── hydropower_unit_metadata_{year}.csv
+│   │       │   └── hydropower_group_metadata_{year}.csv
 │   │       └── expansion/
 │   │           ├── gen_changes.csv
 │   │           ├── line_changes.csv
@@ -107,6 +110,8 @@ For the complete GenX example, download `alternative_pathways/` and all annual f
 │   │   ├── demand/                     # demand_{day}.csv
 │   │   ├── renewables/                 # renewables_{day}.csv, including offshore
 │   │   └── commitment_decision/        # commitment_decision_{day}.csv
+│   ├── constraints/
+│   │   └── hydropower_group_energy_constraints_{year}.csv
 │   └── renewables_capacity/
 │       ├── solar_generators.csv
 │       ├── wind_generators.csv
@@ -203,6 +208,14 @@ Year-by-year generation and transmission expansion records based on Korea's 11th
 | `heat_nlhc_gcal_per_h` | No-load heat consumption |
 | `gencost_a`, `gencost_b`, `gencost_c` | Cost coefficients |
 | `final_cost_function_1000krw_per_h` | Cost function |
+
+### `network/metadata/hydropower_metadata/`
+
+Hydro and pumped-storage metadata is provided in separate unit and group tables. `unit_id` identifies a unit, and `group_id` links units to their group. These IDs belong to the corresponding year. Values for new pumped-storage plants are planning assumptions.
+
+### `constraints/`
+
+`hydropower_group_energy_constraints_{year}.csv` contains daily group generation limits in MWh. The group number in each `hydro_group_<id>_generation_mwh` or `psh_group_<id>_generation_mwh` column refers to `group_id` in that year's group metadata.
 
 ### `profile/demand/`
 
